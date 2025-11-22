@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Carrito de Compras</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.9.1/font/bootstrap-icons.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css" />
+  <link rel="stylesheet" href="./css/main.css" />
+  <link rel="stylesheet" href="./css/producto-detail.css" />
+
+  <style>
+    
+    /* ESTILOS CLAVES AÑADIDOS PARA LA VISTA */
+    .main-content-cart {
+      display: flex;
+      flex-direction: row;
+      justify-content: space-between;
+      padding: 20px;
+      gap: 20px;
+    }
+
+    .carrito-productos-container {
+      flex: 3;
+      background-color: #f9f9f9;
+      padding: 20px;
+      border-radius: 10px;
+      overflow-x: auto;
+    }
+
+    #tabla-carrito {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    #tabla-carrito th, #tabla-carrito td {
+      padding: 10px;
+      border: 1px solid #ccc;
+      text-align: center;
+    }
+
+    .carrito-resumen {
+      flex: 1;
+      background-color: #f8f9f9;
+      padding: 20px;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      min-width: 250px;
+    }
+
+    .resumen-detalle, .resumen-total {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .boton-resumen {
+      width: 100%;
+      margin-top: 10px;
+      padding: 10px;
+      font-weight: bold;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .boton-generar {
+      background-color: #d9534f;
+      color: white;
+    }
+
+    .boton-pagar {
+      background-color: #30c877;
+      color: white;
+    }
+
+    .disabled {
+      display: none;
+    }
+
+    .carrito-comprado {
+      margin-top: 10px;
+      color: green;
+      font-weight: bold;
+    }
+
+    .carrito-vacio {
+      text-align: center;
+      font-size: 18px;
+      color: #666;
+      padding: 40px;
+    }
+
+
+    #tabla-carrito th, #tabla-carrito td {
+  padding: 10px;
+  border: 1px solid #ccc;
+  text-align: center;
+  vertical-align: middle;
+  max-width: 150px;
+  word-wrap: break-word;
+}
+
+#tabla-carrito th:nth-child(1),  /* Item */
+#tabla-carrito td:nth-child(1) {
+  width: 50px;
+}
+
+#tabla-carrito th:nth-child(2),  /* Imagen */
+#tabla-carrito td:nth-child(2) img {
+  width: 130px;
+  height: 130px;
+  object-fit: contain;
+}
+
+#tabla-carrito th:nth-child(3), /* Artículo */
+#tabla-carrito th:nth-child(4), /* Descripción */
+#tabla-carrito th:nth-child(5), /* Precio */
+#tabla-carrito th:nth-child(6), /* Cantidad */
+#tabla-carrito th:nth-child(7), /* Total */
+#tabla-carrito th:nth-child(8)  /* Acciones */ {
+  width: auto;
+}
+
+#tabla-carrito {
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+/* ... tus estilos actuales ... */
+
+  /* Colores para los iconos de editar y eliminar */
+  .carrito-producto-accion-editar i {
+    color: #30c877; /* verde para el lápiz */
+    transition: color 0.3s;
+  }
+
+  .carrito-producto-accion-eliminar i {
+    color: #dc3545; /* Rojo para el bote de basura */
+    transition: color 0.3s;
+  }
+
+  /* Efecto al pasar el mouse */
+  .carrito-producto-accion-editar:hover i {
+    color: #30c8a4;
+  }
+
+  .carrito-producto-accion-eliminar:hover i {
+    color: #a71d2a;
+  }
+
+
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <header class="header-mobile">
+      <img src="zorro (1).png" alt="Logo de la tienda" class="logo-img" />
+      <h1 class="logo">"Hecho en Tolimán – Arte que Nace del Corazón Artesano"</h1>
+      
+    </header>
+
+    <main>
+      <h2 class="titulo-principal">Carrito</h2>
+
+      <nav>
+        <ul>
+          <li>
+            <a class="boton-menu boton-volver" href="./index.html">
+              <i class="bi-reply-all-fill" style="font-size: 1.5rem; color: rgb(19, 203, 102);"> </i> Seguir comprando
+            </a>
+          </li>
+          <li>
+            <a class="boton-menu boton-carrito active" href="./carrito.html">
+              <i class="bi-cart" style="font-size: 1.5rem; color: rgb(7, 7, 205);"></i> Carrito
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="main-content-cart">
+        <!-- COLUMNA IZQUIERDA -->
+        <div id="carrito-productos-container" class="carrito-productos-container">
+          <p id="carrito-vacio" class="carrito-vacio">Tu carrito está vacío. <i class="bi bi-emoji-frown"></i></p>
+
+          <table id="tabla-carrito">
+            <thead>
+              <tr>
+                <th>Item</th>
+                <th>Imagen</th>
+                <th>Artículo</th>
+                <th>Descripción</th>
+                <th>Color</th> <!-- Nueva columna --> <th>Talla</th> <!-- NUEVA -->
+                <th>Precio</th>
+                <th>Cantidad</th>
+                <th>Total</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="carrito-productos">
+              <!-- Aquí se insertan los productos con JS -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- COLUMNA DERECHA -->
+        <div id="carrito-resumen" class="carrito-resumen disabled">
+          <h3>Generar Compra</h3>
+
+          <div class="resumen-detalle">
+            <p>Subtotal:</p>
+            <p id="subtotal-resumen">$0.00</p>
+          </div>
+
+          <div class="resumen-detalle">
+            <p>Precio Envío:</p>
+            <p>$0.00</p>
+          </div>
+
+          <div class="resumen-detalle">
+            <p>Descuentos:</p>
+            <p>$0.00</p>
+          </div>
+
+          <div class="resumen-total">
+            <p>Total a Pagar:</p>
+            <p id="total-resumen">$0.00</p>
+          </div>
+
+          <button class="boton-resumen boton-generar" id="carrito-acciones-comprar-generar">
+            Generar Compra
+          </button>
+
+          <button class="boton-resumen boton-pagar" id="carrito-acciones-comprar-realizar">
+            Realizar Pago
+          </button>
+
+          <p id="carrito-comprado" class="carrito-comprado disabled">
+            Muchas gracias por tu compra. <i class="bi bi-emoji-laughing"></i>
+          </p>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="./js/carrito.js"></script>
+  <script src="./js/menu.js"></script>
+</body>
+</html>
+                                                                                                                      
